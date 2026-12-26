@@ -1,0 +1,21 @@
+.mg-brand{display:flex;align-items:center;gap:10px;font-size:24px;letter-spacing:-.9px;font-weight:790;line-height:1.25}
+.mg-brand b{color:#13806c}
+.mg-logo{display:grid;place-content:center;background:#13695f;width:38px;height:38px;border-radius:12px;position:relative;box-shadow:inset 0 3px 7px #ffffff45,0 3px 4px #14342b12}
+.mg-logo:before,.mg-logo:after{content:"";position:absolute;border-radius:3px;top:16px;left:8px;height:6px;width:22px;background:#fff}
+.mg-logo:after{transform:rotate(90deg)}
+.mg-scene{background:linear-gradient(137deg,#dcf2e7,#c3e5dc 74%,#d8e9e4);border:1px solid #c4e0d6;border-radius:24px;text-align:center;overflow:hidden;padding:1.42rem 1.2rem;position:relative}
+.mg-scene strong{display:block;letter-spacing:-.6px;font-size:1.35rem;line-height:1.35;margin-bottom:.35rem}
+.mg-scene .mg-note{color:#265d55}
+.mg-stage{position:relative;height:156px;display:grid;place-items:center;margin-bottom:6px}
+.mg-stage:before{content:"";position:absolute;width:135px;bottom:7px;left:calc(50% - 67px);height:15px;filter:blur(4px);background:#5a998344;border-radius:100%}
+.mg-dot{width:139px;height:117px;border-radius:52% 48% 44% 46% / 59% 59% 44% 44%;background:radial-gradient(circle at 35% 21%,#fff7e5,#ffcc99 54%,#ec9667 94%);box-shadow:inset -5px -9px 16px #b5673650,inset 4px 4px 10px #fffbecac,0 6px 12px #49795320;position:relative;animation:bob 4.6s ease-in-out infinite}
+.mg-dot:before,.mg-dot:after{content:"";background:#f49376;width:19px;height:9px;border-radius:90%;position:absolute;top:75px;left:20px;filter:blur(1px)}
+.mg-dot:after{left:99px}
+.mg-eyes{position:absolute;top:57px;left:33px;width:11px;height:15px;background:radial-gradient(circle at 35% 25%,white 11%,#323d39 15%);box-shadow:60px 0 #323d39;border-radius:50%;animation:blink 4.8s infinite}
+.mg-smile{position:absolute;top:68px;left:59px;width:21px;height:12px;border:3px solid #614637;border-top:0;border-radius:0 0 22px 22px}
+.mg-patch{width:48px;height:34px;border-radius:10px;position:absolute;background:linear-gradient(#fff,#e7f7f0);top:-5px;left:50px;transform:rotate(7deg);box-shadow:0 4px 5px #8e5b3b28}
+.mg-patch:before,.mg-patch:after{content:"";position:absolute;top:14px;left:14px;width:20px;height:6px;border-radius:2px;background:#147c6c}
+.mg-patch:after{transform:rotate(90deg)}
+.mg-spark{position:absolute;color:#fff;font-size:30px;left:calc(50% - 111px);top:42px;text-shadow:196px 36px 0 #ffffffad,170px -32px 0 #fff8}
+@keyframes bob{50%{transform:translateY(-7px) rotate(-3deg)}}
+@keyframes blink{0%,43%,48%,100%{transform:scaleY(1)}45%{transform:scaleY(.13)}}

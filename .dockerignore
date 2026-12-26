@@ -1,0 +1,16 @@
+**
+!package.json
+!build.mjs
+!src/
+src/**
+!src/*.js
+!src/*.css
+!src/page.html
+!assets/
+assets/**
+!assets/*.ttf
+!assets/DM-Sans-OFL.txt
+!assets/Noto-OFL.txt
+!server/
+server/**
+!server/*.mjs

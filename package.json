@@ -1,0 +1,20 @@
+{
+  "name": "mediguide-ai",
+  "version": "4.3.0",
+  "description": "MediGuide AI visit planner with live, visitor-authorized OpenAI requests.",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "prestart": "node build.mjs",
+    "start": "node server/main.mjs",
+    "test": "node build.mjs && node --test",
+    "check": "npm test && node scripts/release-check.mjs",
+    "check:staged": "node scripts/release-check.mjs --staged",
+    "verify:site": "node build.mjs && node scripts/verify-site.mjs"
+  },
+  "engines": {
+    "node": ">=22.14.0"
+  }
+}

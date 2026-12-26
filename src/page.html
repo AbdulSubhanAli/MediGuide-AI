@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="CSP_TOKEN">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Track symptoms and collect questions for your clinician. Prepare a visit plan in seven languages with your own OpenAI API key.">
+<title>MediGuide AI · Visit planner</title>
+<style>STYLE_TOKEN</style></head>
+<body>
+<div id="gate">
+<header><div class="wrap bar"><div class="mg-brand"><div class="mg-logo"></div><span>MediGuide <b>AI</b></span></div>
+<button id="gateInfo" class="textbtn" aria-haspopup="dialog">Privacy &amp; safety</button></div></header>
+<main class="wrap welcome">
+<div class="entryCard">
+<section class="cover" aria-labelledby="introTitle">
+<div class="coverText"><h1 id="introTitle">Prepare for <em>your visit.</em></h1>
+<p>Organize symptoms, track changes and bring a clear list of questions to your clinician.</p></div>
+<div class="art" aria-hidden="true"><div class="orbit"></div><div class="slip"><i></i><i></i><i></i></div><div class="calendar"></div><div class="mg-stage" aria-hidden="true"><div class="mg-spark">✦</div><div class="mg-dot"><div class="mg-patch"></div><div class="mg-eyes"></div><div class="mg-smile"></div></div></div></div>
+</section>
+<section class="access" aria-labelledby="gateTitle">
+<h2 id="gateTitle">Connect your key</h2>
+<p>For adults and parents or legal guardians. Use your own OpenAI API key to open the planner.</p>
+<div class="entryField">
+<div class="line"><label for="secret">OpenAI API key</label><a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">Get a key ↗</a></div>
+<div class="secretField"><span class="keyArt" aria-hidden="true"></span>
+<input id="secret" type="password" translate="no" autocorrect="off" autocomplete="off" data-1p-ignore data-lpignore="true" autocapitalize="none" spellcheck="false" maxlength="512" placeholder="Paste your project key" aria-describedby="keyHint keyStatus" disabled></div>
+</div>
+<label for="authModel">Model<select id="authModel" disabled aria-describedby="modelNote"><optgroup label="GPT-5.4 · reasoning off"><option value="gpt-5.4-nano">GPT-5.4 nano</option><option value="gpt-5.4-mini">GPT-5.4 mini</option></optgroup><optgroup label="GPT-4 series · retiring Jan 14, 2027"><option value="gpt-4o-mini">GPT-4o mini</option><option value="gpt-4o">GPT-4o</option><option value="gpt-4.1-mini">GPT-4.1 mini</option><option value="gpt-4.1">GPT-4.1</option></optgroup></select></label>
+<p class="muted" role="status" id="modelNote"></p>
+<div class="verifyBlock">
+<button id="verify" class="primary wide" disabled>Verify and continue</button>
+<button id="stopVerify" class="textbtn wide" hidden>Cancel verification</button>
+<div id="keyStatus" role="status" aria-live="polite"></div>
+<noscript>Enable JavaScript to verify a key.</noscript>
+<p>Verification uses a small amount of API credit and sends no visit details. ChatGPT subscriptions do not include API usage.</p>
+</div>
+<div id="keyHint"><i class="padlock" aria-hidden="true"></i><p>Use a temporary, restricted project key on a trusted device. It goes directly to OpenAI, not the site server. Browser extensions may read it.</p></div>
+</section>
+</div>
+<p class="footnote"><b>For visit planning, not diagnosis.</b> In an emergency, call local emergency services now.</p>
+</main>
+</div>
+<dialog id="private" aria-labelledby="privTitle"><div class="stack">
+<div class="line"><h2 id="privTitle">Privacy &amp; safety</h2><button class="close" aria-label="Close" id="privClose">×</button></div>
+<p>Only adults may use this visit organizer. Prepare your own visit, or create private notes as a child’s parent or legal guardian. For patients under 18, the app creates notes on this device without sending the intake to AI. Verification still uses the adult’s OpenAI key. Use initials or a nickname, not identifying records or clinical files. AI output may contain errors. A licensed clinician should make medical decisions.</p>
+<p>The planner requires your own OpenAI key. Your visit date, changes and personal questions stay on this device unless you export them. There is no account, ad tracker, or shared record database. The web host may log normal requests such as IP address and browser type.</p><p>AI requests go directly from this tab to OpenAI using your own key. Review the exact fields before sending. OpenAI processes requests under its API terms. The app requests no response storage. OpenAI may still retain content for abuse monitoring, normally for up to 30 days. <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener noreferrer">OpenAI data controls ↗</a></p>
+<p>Your key is kept only in memory during this session. The site operator controls the code that receives it. Use only installations you trust. Browser extensions, compromised sites and devices can read keys. Use a restricted, temporary project key on a device you trust. Never use administrator or shared keys. Reports stay in memory unless you enable encrypted device history in Journal. End the session to clear the tab and lock saved records. Sessions end after 15 minutes of inactivity or one hour in total. You will need a valid API key and the journal passphrase to reopen saved entries here. Your API key is not your journal password. Use End session before anyone else uses this device. If you forget the passphrase, clearing site data removes saved entries. Downloads are ordinary files and must be deleted separately.</p>
+<p>Home-care information is general, in English and selected on this device from a fixed set of tips. Opening a reference link visits an external website. A short list of phrases can trigger a local safety notice. It cannot rule out emergencies or assess your risk. Never wait for AI before seeking emergency help.</p>
+<a target="_blank" rel="noopener noreferrer" href="https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety">OpenAI key safety guidance</a><a target="_blank" rel="noopener noreferrer" href="https://platform.openai.com/docs/guides/your-data">OpenAI data controls</a></div></dialog>
+<div id="workspace" translate="no"></div>
+<template id="workspaceTemplate">
+<header><div class="wrap bar">
+<div class="mg-brand"><div class="mg-logo"></div><span>MediGuide <b>AI</b></span></div>
+<nav aria-label="Main navigation">
+<button data-page="intake" aria-current="page">Intake</button><button data-page="results">Visit plan</button><button data-page="history">Journal</button><button data-page="stats">Timeline</button>
+</nav>
+<button class="outline connect" id="end" aria-haspopup="dialog">End session</button>
+</div></header>
+<main class="wrap">
+<div class="alert"><b>For visit planning, not diagnosis.</b> Consult a licensed clinician. In an emergency, call local emergency services now.</div>
+
+<div id="expiry" class="alert" role="status" hidden></div>
+<div id="feedback" role="status" aria-live="polite" hidden></div>
+<section id="intake">
+<div class="line titleline"><h1 id="intakeTitle" tabindex="-1">What would you like to discuss?</h1><span class="keyState" id="verifiedModel"></span></div>
+<form id="form" autocorrect="off" translate="no" spellcheck="false" method="post" autocomplete="off">
+<div class="grid">
+<div class="stack">
+<article class="card stack">
+<div class="line"><h2>Symptom notes</h2><button type="reset" class="textbtn">Reset form</button></div>
+<div class="trio">
+<label>Name or initials *<input name="alias" required maxlength="45" placeholder="Initials or nickname" aria-describedby="identityHint"></label>
+<label>Age in years *<input name="age" min="0" max="125" step="1" required type="number" inputmode="numeric" placeholder="0–125" aria-describedby="identityHint"></label>
+<label>Gender<select name="gender"><option>Prefer not to say</option><option>Female</option><option>Male</option><option>Non-binary</option><option>Other</option></select></label>
+</div>
+<p id="identityHint" class="muted">* Required. Use initials or a nickname. For babies under 1 year, enter 0 and add completed months.</p>
+<label id="monthField" hidden>Age in months *<input name="months" type="number" inputmode="numeric" min="0" max="11" step="1" placeholder="0–11" disabled></label>
+<div id="guardianPanel" class="guardianPanel" hidden>
+<h3>Parent or guardian notes</h3>
+<p>For a patient under 18, this device prepares the notes without sending the child’s details to OpenAI. Use initials only.</p>
+<label class="check"><input type="checkbox" id="guardian"> I am 18 or older and this child’s parent or legal guardian.</label>
+</div>
+<div>
+<div class="line"><h3>Main symptoms</h3><button class="textbtn" id="clearChoice" type="button">Clear selection</button></div>
+<div id="choices" class="chips"></div>
+<button type="button" id="more" class="textbtn" aria-expanded="false">Show all symptoms</button>
+<button type="button" id="all" class="textbtn" hidden>Select all</button>
+</div>
+<label>Other symptoms<textarea name="extra" id="extra" rows="2" maxlength="700" placeholder="Include anything not listed. Avoid names or contact details."></textarea></label>
+<div class="pair">
+<label>Duration<select name="duration"><option>Less than 24 hours</option><option selected>1–3 days</option><option>4–7 days</option><option>1–2 weeks</option><option>More than 2 weeks</option></select></label>
+<label>Discomfort <output id="score">4 / 10</output><input type="range" name="severity" min="1" max="10" value="4"><span class="line muted"><small>Mild</small><small>Severe</small></span></label>
+</div>
+<label>What has changed since it started?<textarea name="changes" rows="2" maxlength="700" placeholder="For example, when it happens or what you noticed today."></textarea></label>
+<div class="danger" id="urgent" role="alert" hidden></div>
+<div id="liveCare" class="careGuide" aria-live="polite" hidden></div>
+<details id="context"><summary>Add conditions, medications or notes</summary>
+<div class="stack"><label>Existing conditions<textarea rows="2" maxlength="750" name="conditions"></textarea></label>
+<label>Current medications<textarea rows="2" maxlength="750" name="meds"></textarea></label>
+<label>Extra notes for the doctor<textarea rows="3" maxlength="1200" name="notes"></textarea></label></div></details>
+</article>
+<article class="card stack agenda">
+<div class="line"><h2>Appointment agenda</h2><span class="localTag">On this device</span></div>
+<label>Planned visit date (optional)<input type="date" name="visit" min="1900-01-01" max="2199-12-31"></label>
+<label>Questions for your clinician<textarea name="questions" maxlength="1000" rows="3" placeholder="Put your most important question first. One per line."></textarea></label>
+</article>
+</div>
+<aside class="stack">
+<div class="mg-scene"><div class="mg-stage" aria-hidden="true"><div class="mg-spark">✦</div><div class="mg-dot"><div class="mg-patch"></div><div class="mg-eyes"></div><div class="mg-smile"></div></div></div><strong>Ready for your next visit</strong><div class="mg-note">Track changes, collect your questions and bring a printable plan.</div></div>
+<div class="card stack settings">
+<h2 id="planTitle">Build your visit plan</h2>
+<p id="childCost" class="muted" hidden>English notes and general guidance only. No AI request or extra API charge. Download a PDF or save to your encrypted journal.</p>
+<div id="aiOptions" class="stack">
+<label>Answer language<select name="language" id="language"><option>English</option><option value="Urdu">Urdu · اردو</option><option value="Arabic">Arabic · العربية</option><option value="Hindi">Hindi · हिन्दी</option><option value="Spanish">Spanish · Español</option><option value="French">French · Français</option><option value="German">German · Deutsch</option></select></label>
+<p class="muted">By default, only selected symptoms, duration, discomfort and language go to OpenAI. Free text stays local.</p>
+<label class="check"><input type="checkbox" id="share"> Also include my name or initials, age, gender, other symptoms, conditions, medications and doctor’s notes.</label>
+<p class="muted">Your changes, visit date and personal questions stay on this device. Remove identifying details before sharing.</p>
+</div>
+<button type="submit" class="primary" id="submit">Review AI request</button>
+<button id="cancel" type="button" hidden>Cancel request</button>
+<div id="urgentReminder" class="danger" role="status" hidden></div>
+<div role="status" id="formStatus"></div>
+<p class="muted">Unsaved work clears on refresh, after 15 minutes of inactivity or after one hour. Use Journal to save completed plans.</p>
+</div>
+</aside></div>
+</form></section>
+<section id="results" hidden>
+<div class="line titleline"><h1>Visit plan</h1><div class="line exportActions"><button class="textbtn" id="new">New entry</button><button id="print" hidden>Print</button><button class="primary" id="downloadPdf" hidden>Download PDF</button></div></div>
+<button type="button" id="refreshPlan" class="outline" hidden>Request a fresh plan</button>
+<div id="empty" class="card stack"><h2>No plan open</h2><p>Create a new plan or reopen a saved journal entry.</p><div class="line left"><button class="primary toForm">New entry</button><button class="toPast">Open journal</button></div></div>
+<div class="grid" id="current" hidden>
+<div class="stack">
+<article class="card stack" id="output"></article>
+<article id="planCare" class="careGuide" hidden></article>
+<article id="agendaReport" class="card stack" hidden></article>
+<article class="card stack" id="briefBox">
+<div class="line"><h2>Visit brief</h2><button class="textbtn" id="copy" hidden>Copy text</button></div>
+<div id="brief" dir="auto" class="prose"></div>
+<p id="briefInfo" class="muted">A short first-person brief uses the shared intake and up to two questions from this plan. Review them before sending. This is a separate, billable request.</p>
+<button class="primary" id="extend">Write my visit brief</button>
+<button id="cancelBrief" hidden>Stop writing</button><div id="briefStatus" role="status"></div><div class="muted hidePrint" id="briefUsage" hidden></div></article>
+</div>
+<aside class="stack"><div class="card stack"><h2>Reported details</h2><div id="facts"></div></div>
+<div class="card stack hidePrint"><p class="muted">PDF and TXT files include your notes and any completed brief. They are not encrypted. Store them privately.</p><button id="download">Download TXT</button><button id="follow">Log a follow-up</button><button class="toPast">Open journal</button></div></aside>
+</div></section>
+<section id="history" hidden>
+<div class="line titleline"><h1>Journal</h1><button id="clear" class="outline">Clear history</button></div>
+<div class="card stack"><div class="line"><h2 id="storageLabel">Tab only</h2><button id="vaultBtn">Save on this device</button></div><p id="storageInfo" class="muted"></p></div>
+<div id="rows" class="stack"></div></section>
+<section id="stats" hidden>
+<div class="line titleline"><h1>Timeline</h1><button class="toPast">Open journal</button></div>
+<div class="card stack"><div class="line"><h2>Your entries</h2><label>Filter by name or initials <select id="filter"></select></label></div><p class="muted">These are self-reported observations, not a clinical score. Entries with the same name or initials are grouped.</p><div class="line"><label>Period<select id="period"><option value="0">All time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></label><button id="timelineExport">Export timeline</button></div>
+<div class="metrics" id="metrics"></div><h3>Discomfort over time</h3><div id="trend" class="stack"></div><h3>Most reported symptoms</h3><div id="bars" class="stack"></div></div>
+</section>
+</main>
+<footer class="wrap line"><span>Built by <b>Syed Abdul Subhan Ali</b></span><div class="line"><button class="textbtn" id="privacy">Privacy &amp; safety</button></div></footer>
+<dialog id="lock" aria-labelledby="lockTitle"><div class="stack">
+<div class="line"><h2 id="lockTitle">Encrypted device history</h2><button class="close" aria-label="Close" data-close>×</button></div>
+<p id="lockText"></p><label>Passphrase<input type="password" autocomplete="new-password" id="pass" maxlength="256"></label>
+<label id="repeatLabel">Repeat passphrase<input type="password" autocomplete="new-password" id="repeat" maxlength="256"></label>
+<p class="muted">Use at least 12 characters, not an API key. There is no password recovery. Do not reuse your OpenAI key. Clearing this site’s data removes the encrypted history.</p>
+<button id="unlock" class="primary">Unlock</button><div id="lockMsg" role="status"></div></div></dialog>
+<dialog id="consent" aria-labelledby="consentTitle"><div class="stack">
+<div class="line"><h2 id="consentTitle">Review before sending</h2><button data-close class="close" aria-label="Close">×</button></div>
+<p id="cost"></p><p class="muted">Only the content below and our formatting instructions will be sent. Do not send identifying information. Cancel to edit your entry.</p>
+<div id="outbound" class="stack"></div>
+<label class="check"><input id="agree" type="checkbox"> I’m 18 or older and these are my own adult details. I agree to send these details to OpenAI and pay for usage on my own API account.</label>
+<div class="line"><button data-close>Cancel</button><button id="sendNow" class="primary" disabled>Send to OpenAI</button></div></div></dialog>
+<dialog id="confirmBox" aria-labelledby="confirmTitle"><div class="stack"><h2 id="confirmTitle">Confirm action</h2><p id="confirmText"></p><div class="line"><button data-close>Cancel</button><button class="primary" id="confirmYes">Confirm</button></div></div></dialog>
+</template>
+<script>APP_TOKEN</script>
+<!-- FONT_LICENSE -->
+</body></html>

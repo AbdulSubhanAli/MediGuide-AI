@@ -1,0 +1,73 @@
+name: Check release and optionally publish image
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish this main branch image to GitHub Container Registry"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test without any provider credential
+        run: docker run --rm -v "$PWD:/work" -w /work -u "$(id -u):$(id -g)" -e HOME=/tmp node:24-alpine sh -ec 'npm ci --ignore-scripts --no-audit --no-fund && npm audit --audit-level=high && npm run check'
+      - name: Check container configuration and build
+        run: |
+          docker compose config -q
+          docker build --pull -t mediguide-ai:tested .
+      - name: Smoke-test non-root and read-only container
+        run: |
+          docker run -d --name tested -p 127.0.0.1:8787:8787 --read-only --cap-drop ALL --security-opt no-new-privileges:true mediguide-ai:tested
+          trap 'docker rm -f tested' EXIT
+          curl --fail --retry 8 --retry-delay 1 --retry-connrefused http://127.0.0.1:8787/healthz
+          curl -fsS http://127.0.0.1:8787/ -o /tmp/index-served.html
+          grep -q 'MediGuide AI' /tmp/index-served.html
+          curl -fsS http://127.0.0.1:8787/ai-worker.js -o /tmp/worker-served.js
+          test "$(docker exec tested id -u)" != "0"
+          docker run --rm --network host -v "$PWD:/work:ro" -w /work node:24-alpine node scripts/verify-site.mjs http://127.0.0.1:8787
+      - name: Save tested image for manual publication only
+        if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+        run: docker save mediguide-ai:tested -o "$RUNNER_TEMP/tested.tar"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+        with:
+          name: tested-container
+          path: ${{ runner.temp }}/tested.tar
+          retention-days: 1
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: tested-container
+      - name: Publish the tested image
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          docker load --input tested.tar
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io' EXIT
+          IMAGE="ghcr.io/$(echo "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]')"
+          for TAG in "$GITHUB_SHA" latest; do
+            docker tag mediguide-ai:tested "$IMAGE:$TAG"
+            docker push "$IMAGE:$TAG"
+          done

@@ -1,0 +1,11 @@
+import {createServer} from 'node:http';
+import {handler} from './handler.mjs';
+const server=createServer({maxHeaderSize:8192,headersTimeout:10000,requestTimeout:15000,keepAliveTimeout:5000},handler);
+const port=Number(process.env.PORT||8787);
+if(!Number.isInteger(port)||port<1||port>65535)throw new Error('Invalid PORT');
+const host=process.env.LISTEN_ALL==='1'?'0.0.0.0':'127.0.0.1';
+server.maxRequestsPerSocket=100;
+server.maxConnections=256;
+server.on('error',()=>{console.error('Could not open the HTTP port. Check PORT and running services.');process.exitCode=1});
+server.listen(port,host,()=>console.log('MediGuide AI: http://'+host+':'+port+' · Ctrl+C to stop.'));
+for(const sig of ['SIGTERM','SIGINT'])process.once(sig,()=>{server.close();server.closeAllConnections()});

@@ -1,0 +1,92 @@
+/* Connection screen. The artwork is entirely local, with no remote requests. */
+#gate{min-height:100svh;background:radial-gradient(ellipse at 28% 32%,#ebf5ef 0,transparent 50%),#f6f7f2}
+#gate .wrap{max-width:1104px}
+#gate .bar{min-height:76px;flex-wrap:nowrap}
+#gateInfo{min-height:44px}
+.welcome{display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - 77px);padding:clamp(24px,5vh,68px) 0}
+.entryCard{display:grid;grid-template-columns:1fr 1.04fr;overflow:hidden;background:#fff;border-radius:32px;border:1px solid #d5e4dc;box-shadow:0 18px 56px #173f300b,0 2px 8px #173f3006}
+.cover{display:flex;flex-direction:column;position:relative;overflow:hidden;background:radial-gradient(ellipse at 54% 68%,#e4f9e7 0,transparent 46%),linear-gradient(143deg,#ddf4e7,#b6e3d5 94%);padding:clamp(36px,4.3vw,60px) 10% 22px}
+.coverText{position:relative;z-index:2;max-width:440px}
+.cover h1{font-size:clamp(38px,4.6vw,63px);letter-spacing:-.060em;line-height:1.05;font-weight:700;color:#103f38}
+.cover em{display:block;color:#0c7561;font-style:normal}
+.cover p{margin-top:18px;font-size:clamp(16px,1.5vw,19px);line-height:1.5;color:#275c53;max-width:380px}
+.art{position:relative;flex:1;display:grid;place-items:center;min-height:238px}
+.art .mg-stage{transform:scale(1.37);margin-top:26px;width:170px}
+.orbit{position:absolute;width:106%;aspect-ratio:1;border-radius:50%;border:1px solid #fff9;top:11%;background:linear-gradient(155deg,#fff5,transparent 69%);box-shadow:0 0 0 37px #e6fff632,0 0 0 38px #fff5,0 0 0 81px #fafffc1f,0 0 0 82px #fff4}
+.art .mg-spark{top:27px;left:-16px;text-shadow:192px 83px 0 #fffc,138px -36px 0 #fff9}
+.slip,.calendar{position:absolute;border:2px solid #fff9;border-radius:14px;box-shadow:inset -4px -4px 8px #87b8a733,0 10px 20px #34756319;background:linear-gradient(145deg,#fff,#ebfaf5)}
+.slip{width:69px;height:85px;top:52%;left:3%;transform:rotate(-17deg);padding:25px 9px 8px}
+.slip:before{position:absolute;content:"";left:16px;top:-7px;height:19px;width:33px;border-radius:7px;background:linear-gradient(#58bba6,#278572)}
+.slip i{display:block;height:5px;border-radius:5px;background:#98cfc1;margin-bottom:8px}
+.slip i:last-child{width:65%}
+.calendar{width:74px;height:69px;top:20%;right:2%;transform:rotate(13deg);background:linear-gradient(#eda981,#fbbea2 32%,#fff 33%,#f3fff8)}
+.calendar:before{content:"";position:absolute;left:13px;top:-7px;width:7px;height:17px;border-radius:10px;background:#357b6d;box-shadow:36px 0 #357b6d}
+.calendar:after{content:"";position:absolute;left:14px;top:30px;width:9px;height:9px;border-radius:2px;background:#a4d5c7;box-shadow:16px 0 #278574,32px 0 #a4d5c7,0 14px #a4d5c7,16px 14px #a4d5c7,32px 14px #a4d5c7}
+.access{margin:auto 0;padding:clamp(30px,4vw,57px) 10%}
+.access h2{font-size:clamp(30px,2.65vw,39px);letter-spacing:-.049em}
+.access>p{margin:10px 0 28px;color:var(--muted)}
+.access>label{margin:18px 0 24px}
+.secretField{position:relative}
+.secretField .keyArt{position:absolute;left:16px;top:17px;color:var(--green)}
+#secret{padding-left:44px}
+#secret,#authModel{min-height:50px}
+#verify{min-height:52px;font-size:16px}
+#keyStatus:not(:empty){padding:11px 14px;border-radius:10px;margin-top:10px;background:#edf8f3}
+#keyStatus.bad{background:#fff2ed}
+.verifyBlock p,#keyHint,.footnote{font-size:14px;color:#4b6461}
+.verifyBlock p{margin-top:12px}
+#keyHint{border-top:1px solid var(--edge);padding-top:18px;margin-top:20px;display:flex;gap:12px}
+.padlock{position:relative;flex:none;display:block;width:16px;height:13px;border:2px solid currentColor;border-radius:4px;color:var(--green);margin-top:7px}
+.padlock:before{content:"";position:absolute;top:-9px;left:1px;width:6px;height:7px;border:2px solid currentColor;border-bottom:0;border-radius:10px 10px 0 0}
+.footnote{text-align:center;margin:24px auto 0;padding:0 12px}
+.keyState{font-size:14px;font-weight:bold;color:#145e51;display:flex;gap:9px;align-items:center}
+.keyState:before{content:"";width:8px;height:8px;background:#158573;border-radius:50%;box-shadow:0 0 0 4px #def2e9;margin:0 3px}
+#intakeTitle:focus{outline:none}
+@media(max-width:990px){
+ .cover,.access{padding-inline:7%}
+ .entryCard{grid-template-columns:.9fr 1.1fr}
+ .art .mg-stage{transform:scale(1.04)}
+ .slip{transform:scale(.76) rotate(-16deg);left:-5%;top:58%}
+ .calendar{transform:scale(.76) rotate(14deg);right:-4%}
+}
+@media(max-width:760px){
+ #gate .bar{min-height:64px;padding:6px 0}
+ #gate .welcome{max-width:520px;min-height:0;padding:18px 0 26px}
+ .entryCard{display:block;border-radius:22px}
+ .cover{padding:22px 6%;min-height:122px;justify-content:center}
+ .coverText{max-width:67%}
+ .cover h1{font-size:clamp(23px,5.8vw,32px)}
+ .cover p{font-size:14px;margin:9px 0 0;line-height:1.38}
+ .art{position:absolute;right:0;top:0;width:34%;height:100%;min-height:0}
+ .art .mg-stage{position:absolute;width:144px;transform:scale(.68);margin:0;height:148px}
+ .art .mg-spark{display:block}
+ .slip,.calendar{display:none}
+ .access{padding:24px 6%}
+ .access h2{font-size:27px}
+ .access>p{font-size:15px;margin:6px 0 18px}
+ .access>label{margin:14px 0 20px}
+ .verifyBlock p,#keyHint,.footnote{font-size:13px}
+ #keyHint{margin-top:16px;padding-top:14px}
+ .footnote{margin-top:16px}
+}
+@media(max-width:390px){
+ #gateInfo{font-size:13px}
+ .art .mg-stage{transform:scale(.57)}
+ .cover p{display:none}
+ .cover{min-height:104px}
+}
+@media print{#gate{display:none!important}#workspace #results[hidden]{display:none!important}}
+#expiry{position:sticky;top:10px;z-index:5;box-shadow:0 5px 20px #72441f14}
+@media(min-width:761px){.cover h1{font-size:clamp(38px,4.55vw,60px)}}
+@media(max-width:545px){
+ #secret{padding-left:13px}
+ .art .mg-dot{top:17px}
+ nav button,.connect,.textbtn{min-height:42px}
+ .keyState{margin-top:6px}
+}
+@media(max-width:355px){.art .mg-stage{transform:scale(.51)}.cover h1{font-size:22px}}
+@media print{#expiry{display:none!important}}
+
+.access>label[for=authModel]{margin-bottom:6px}
+.access>#modelNote{font-size:14px;line-height:1.45;margin:0 0 18px;color:#40665e}
+.access>#modelNote.legacy{color:#85501a}
