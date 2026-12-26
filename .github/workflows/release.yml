@@ -31,7 +31,7 @@ jobs:
         run: |
           docker run -d --name tested -p 127.0.0.1:8787:8787 --read-only --cap-drop ALL --security-opt no-new-privileges:true mediguide-ai:tested
           trap 'docker rm -f tested' EXIT
-          curl --fail --retry 8 --retry-delay 1 --retry-connrefused http://127.0.0.1:8787/healthz
+          curl -fsS --retry 12 --retry-delay 1 --retry-all-errors --max-time 3 --retry-max-time 25 http://127.0.0.1:8787/healthz || { docker logs --tail 50 tested; exit 1; }
           curl -fsS http://127.0.0.1:8787/ -o /tmp/index-served.html
           grep -q 'MediGuide AI' /tmp/index-served.html
           curl -fsS http://127.0.0.1:8787/ai-worker.js -o /tmp/worker-served.js
