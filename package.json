@@ -15,6 +15,6 @@
     "verify:site": "node build.mjs && node scripts/verify-site.mjs"
   },
   "engines": {
-    "node": ">=22.14.0"
+    "node": "24.x"
   }
 }
